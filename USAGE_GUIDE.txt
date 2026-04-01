@@ -1,0 +1,369 @@
+┌──────────────────────────────────────────────────────────────────┐
+│                    STUDY BOT - USAGE FLOWCHART                   │
+│                                                                  │
+│              Your AI-Powered Study & Research Assistant         │
+└──────────────────────────────────────────────────────────────────┘
+
+
+START HERE
+  │
+  ├─→ [1] INSTALLATION
+  │   └─→ pip install -r requirements.txt
+  │       (5 minutes)
+  │
+  ├─→ [2] VERIFY INSTALLATION
+  │   └─→ python test_studybot.py
+  │       (Checks all features)
+  │
+  └─→ [3] CHOOSE YOUR PATH
+
+┌─────────────────────────────────────────────────────────────┐
+│ CHOOSE ONE OF THREE PATHS:                                  │
+├─────────────────────────────────────────────────────────────┤
+
+PATH A: 💻 COMMAND-LINE INTERFACE (Interactive Menu)
+────────────────────────────────────────────────
+$ python study_bot.py
+
+Menu Options:
+  1. Load Content from File
+  2. Paste Content Directly ←─ [START HERE]
+  3. Generate Summary (Short)
+  4. Generate Summary (Detailed)
+  5. Generate Study Notes
+  6. Generate MCQs (15 questions)
+  7. Generate Cheat Sheet
+  8. Generate 7-Day Study Plan
+  9. Answer Specific Question
+  10. Compare Concepts
+  11. Export All Materials (JSON)
+  12. View Current Content
+  0. Exit
+
+Quick Workflow:
+  (2) → Paste content → (6) → View MCQs → (7) → View Cheat Sheet → (11) Export
+
+
+PATH B: 🌐 WEB API (REST Endpoints)
+────────────────────────────────
+$ python web_app.py
+Access: http://localhost:5000
+
+Endpoints Available:
+  • POST /upload             → Upload content
+  • POST /summarize          → Generate summary
+  • POST /generate-notes     → Generate study notes
+  • POST /generate-mcqs      → Generate MCQs
+  • POST /cheat-sheet        → Generate cheat sheet
+  • POST /study-plan         → Generate study plan
+  • POST /answer-question    → Answer questions
+  • GET /statistics          → Get content statistics
+  • POST /export             → Export all materials
+
+Example Request:
+  curl -X POST http://localhost:5000/upload \
+    -H "Content-Type: application/json" \
+    -d '{"content": "Your study material here..."}'
+
+
+PATH C: 🐍 PYTHON MODULE (Programmatic Access)
+───────────────────────────────────────────
+from study_bot import StudyBot
+
+# Create bot instance
+bot = StudyBot()
+
+# Load content
+bot.load_from_text("Your study material...")
+
+# Generate materials
+summary = bot.summarize_content("detailed")
+mcqs = bot.generate_mcqs(15)
+notes = bot.generate_study_notes("bullet")
+cheatsheet = bot.generate_cheat_sheet()
+plan = bot.generate_study_plan(7)
+
+# Answer questions
+answer = bot.answer_question("What is...?")
+
+# Export
+bot.export_to_json("output.json")
+
+└─────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ FEATURE FLOWCHART                                           │
+├─────────────────────────────────────────────────────────────┤
+
+INPUT YOUR CONTENT
+        │
+        ├─→ Text File (.txt)
+        ├─→ Direct Paste
+        ├─→ Web Upload
+        └─→ Python Code
+
+        │
+        ↓
+
+PROCESS & ANALYZE
+        │
+        ├─→ Extract Sentences
+        ├─→ Extract Key Terms
+        ├─→ Calculate Statistics
+        ├─→ Identify Concepts
+        └─→ Analyze Content
+
+        │
+        ↓
+
+GENERATE MATERIALS
+        │
+        ├─→ 📊 SUMMARIES
+        │   ├─→ Short (3-4 sentences)
+        │   ├─→ Medium (5 sentences)
+        │   └─→ Detailed (8+ sentences)
+        │
+        ├─→ 📝 STUDY NOTES
+        │   ├─→ Bullet Points
+        │   ├─→ Detailed Notes
+        │   └─→ Outline Format
+        │
+        ├─→ ❓ MCQs
+        │   ├─→ 10-15 Questions
+        │   ├─→ 4 Options Each
+        │   ├─→ Correct Answers
+        │   └─→ Explanations
+        │
+        ├─→ 📄 CHEAT SHEET
+        │   ├─→ Quick Facts
+        │   ├─→ Key Definitions
+        │   └─→ Important Points
+        │
+        ├─→ 📅 STUDY PLAN
+        │   ├─→ Daily Schedule
+        │   ├─→ Topics per Day
+        │   └─→ Review Time
+        │
+        ├─→ 🎯 ANALYSIS
+        │   ├─→ Text Statistics
+        │   ├─→ Reading Time
+        │   ├─→ Concept Map
+        │   └─→ Key Terms
+        │
+        └─→ ❓ Q&A
+            ├─→ Answer Questions
+            ├─→ Concept Comparison
+            └─→ Detailed Explanation
+
+        │
+        ↓
+
+EXPORT RESULTS
+        │
+        ├─→ JSON Format
+        ├─→ Text Format
+        ├─→ PDF (Future)
+        └─→ Email (Future)
+
+└─────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ COMMON WORKFLOWS                                            │
+├─────────────────────────────────────────────────────────────┤
+
+WORKFLOW 1: Quick Summary
+──────────────────────
+1. python study_bot.py
+2. Option 2 → Paste your content
+3. Option 4 → Get detailed summary
+4. View and copy
+
+⏱️ Time: 2 minutes
+
+
+WORKFLOW 2: Exam Preparation
+─────────────────────────
+1. python study_bot.py
+2. Option 2 → Paste chapter content
+3. Option 6 → Generate 15 MCQs
+4. Option 7 → Generate cheat sheet
+5. Option 8 → Create 7-day study plan
+6. Option 11 → Export everything as JSON
+
+⏱️ Time: 5 minutes
+
+
+WORKFLOW 3: Comprehensive Notes
+────────────────────────────
+1. python study_bot.py
+2. Option 2 → Paste full lecture notes
+3. Option 5 → Generate study notes (detailed)
+4. Option 6 → Generate MCQs
+5. Option 9 → Answer specific questions
+6. Option 11 → Export all materials
+
+⏱️ Time: 10 minutes
+
+
+WORKFLOW 4: Web API Batch Processing
+──────────────────────────────────
+1. python web_app.py
+2. POST /upload with content
+3. POST /summarize for summary
+4. POST /generate-mcqs for questions
+5. POST /export for all materials
+6. Repeat for multiple documents
+
+⏱️ Time: Varies
+
+
+WORKFLOW 5: Developer Integration
+────────────────────────────────
+1. from study_bot import StudyBot
+2. bot = StudyBot()
+3. bot.load_from_text(content)
+4. Use any method: summarize, generate_mcqs, etc.
+5. bot.export_to_json("output.json")
+6. Integrate with your application
+
+⏱️ Time: 5 minutes setup
+
+└─────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ DECISION TREE: WHICH PATH IS RIGHT FOR YOU?                │
+├─────────────────────────────────────────────────────────────┤
+
+Are you...
+
+├─ STUDENT?
+│  └─→ Use CLI (python study_bot.py)
+│      Best for: Quick summaries, MCQs, study notes
+│      Learning: 5 minutes, Ready: 1 minute
+│
+├─ TEACHER?
+│  └─→ Use CLI or Web API
+│      Best for: Generating multiple materials
+│      Learning: 10 minutes, Ready: 2 minutes
+│
+├─ DEVELOPER?
+│  └─→ Use Python Module or Web API
+│      Best for: Integration, automation
+│      Learning: 30 minutes, Ready: 5 minutes
+│
+├─ RESEARCHER?
+│  └─→ Use CLI or Web API
+│      Best for: Analysis, summaries, reports
+│      Learning: 10 minutes, Ready: 3 minutes
+│
+└─ JUST TESTING?
+   └─→ Use sample_content.txt
+       Command: python study_bot.py
+       1. Option 1 → Load sample_content.txt
+       2. Option 6 → Generate MCQs
+       3. View and explore
+
+└─────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ DOCUMENTATION NAVIGATOR                                     │
+├─────────────────────────────────────────────────────────────┤
+
+QUICKEST START
+└─→ QUICKSTART.md (5 minutes)
+
+DETAILED GUIDE  
+└─→ README.md (20 minutes)
+
+CODE REFERENCE
+└─→ CODE_REPOSITORY.md (30 minutes)
+
+INSTALLATION HELP
+└─→ INSTALL.md
+
+PROJECT OVERVIEW
+└─→ PROJECT_SUMMARY.md
+
+FILE DIRECTORY
+└─→ INDEX.md
+
+THIS GUIDE
+└─→ USAGE_GUIDE.txt
+
+└─────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING QUICK REFERENCE                            │
+├─────────────────────────────────────────────────────────────┤
+
+ERROR: ModuleNotFoundError
+FIX: pip install -r requirements.txt
+
+ERROR: Content too short
+FIX: Provide at least 50 characters
+
+ERROR: Port 5000 already in use
+FIX: Edit web_app.py, change port to 5001
+
+ERROR: Python not found
+FIX: Install Python 3.8+ from python.org
+
+ERROR: Tests fail
+FIX: python -V (check version is 3.8+)
+
+Need more help?
+└─→ See INSTALL.md or README.md
+
+└─────────────────────────────────────────────────────────────┘
+
+
+QUICK COMMAND REFERENCE
+═══════════════════════
+
+# Install
+pip install -r requirements.txt
+
+# Test
+python test_studybot.py
+
+# Run CLI
+python study_bot.py
+
+# Run Web Server
+python web_app.py
+
+# Check Config
+python config.py
+
+# View Files
+dir /B
+
+
+GETTING STARTED IN 3 STEPS
+════════════════════════
+
+1. Install:
+   pip install -r requirements.txt
+
+2. Test:
+   python test_studybot.py
+
+3. Run:
+   python study_bot.py
+
+
+REMEMBER
+════════
+
+✓ Start with QUICKSTART.md for fastest setup
+✓ Use sample_content.txt to test features
+✓ Read README.md for complete documentation
+✓ Run test_studybot.py to verify installation
+✓ Check INDEX.md for all available files
+
+HAPPY LEARNING! 📚🎓

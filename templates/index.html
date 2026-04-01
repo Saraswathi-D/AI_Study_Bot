@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Bot - AI-Powered Study Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        #mindMapContainer {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>📚 Study Bot</h1>
+                    <p>AI-Powered Study & Research Assistant</p>
+                </div>
+                <div class="header-buttons" style="position: relative;">
+                    <div id="userProfile" class="user-profile" style="display: none; margin-right: 15px;">
+                        <span id="userName" style="margin-right: 10px; font-weight: 500;">👤 User</span>
+                        <button id="logoutBtn" class="btn btn-secondary"
+                            style="padding: 8px 16px; font-size: 14px;">Logout</button>
+                    </div>
+                    <a href="/research" class="btn btn-secondary research-link"
+                        style="text-decoration: none; margin-right: 10px;">🔍 Research Mode</a>
+
+                    <button id="settingsToggle" class="btn btn-secondary"
+                        style="padding: 8px 12px; font-size: 1.2rem;">⚙️</button>
+
+                    <!-- Settings Panel -->
+                    <div id="settingsPanel" class="settings-container">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h3 style="margin: 0; font-size: 1rem; color: var(--primary-color);">⚙️ Settings</h3>
+                            <button id="closeSettings"
+                                style="background:none; border:none; font-size: 1.2rem; cursor: pointer; color: var(--text-light);">&times;</button>
+                        </div>
+
+                        <!-- Language -->
+                        <div style="margin-bottom: 12px;">
+                            <label
+                                style="display: block; margin-bottom: 5px; font-size: 0.85em; font-weight: 600; color: var(--text-light);">Language
+                                (Generated Only)</label>
+                            <select id="outputLanguage"
+                                style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid var(--border-color);">
+                                <option value="Original" selected>Original</option>
+                                <option value="en">English</option>
+                                <option value="ta">Tamil</option>
+                                <option value="hi">Hindi</option>
+                                <option value="fr">French</option>
+                                <option value="es">Spanish</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+
+                        <!-- Theme Toggle -->
+                        <div
+                            style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.9em; font-weight: 600; color: var(--text-light);">Theme</span>
+                            <button id="themeToggle" class="theme-btn"
+                                style="padding: 4px 8px; font-size: 1rem;">🌙</button>
+                        </div>
+
+                        <hr style="margin: 8px 0; border-top: 1px solid var(--border-color);">
+
+                        <!-- AI Config -->
+                        <div style="margin-bottom: 10px;">
+                            <label
+                                style="display: block; margin-bottom: 5px; font-size: 0.85em; font-weight: 600; color: var(--text-light);">Summary
+                                Length</label>
+                            <div style="display: flex; gap: 8px; font-size: 0.8em;">
+                                <label><input type="radio" name="summaryLength" value="short" checked> Short</label>
+                                <label><input type="radio" name="summaryLength" value="medium"> Medium</label>
+                                <label><input type="radio" name="summaryLength" value="detailed"> Detail</label>
+                            </div>
+                        </div>
+
+                        <div
+                            style="margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.85em; color: var(--text-light);">MCQ Count:</span>
+                            <input type="number" id="mcqCount" value="15" min="5" max="50"
+                                style="width: 50px; padding: 4px;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.85em; color: var(--text-light);">Study Days:</span>
+                            <input type="number" id="studyDays" value="7" min="1" max="30"
+                                style="width: 50px; padding: 4px;">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Sidebar - Input -->
+            <div class="sidebar">
+                <div class="card">
+                    <h2>📝 Upload Content</h2>
+
+                    <!-- File Upload Section -->
+                    <div class="upload-section">
+                        <h3>📤 Upload File</h3>
+                        <div class="file-upload-area">
+                            <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.doc" hidden>
+                            <button id="fileUploadBtn" class="btn btn-primary full-width">Choose File (PDF, DOCX,
+                                TXT)</button>
+                            <p class="file-info">Max file size: 50 MB</p>
+                        </div>
+                        <div id="fileUploadStatus" class="status-message"></div>
+                    </div>
+
+                    <div id="fileUploadStatus" class="status-message"></div>
+                </div>
+
+                <!-- YouTube Resource Section -->
+                <div class="youtube-section" style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed #eee;">
+                    <p class="text-muted" style="font-size: 0.85em; margin-bottom: 8px;">📺 <strong>Or Paste YouTube
+                            Link</strong></p>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..."
+                            style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.9em;">
+                        <button id="loadYoutubeBtn" class="btn btn-primary"
+                            style="background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%); padding: 10px 15px; white-space: nowrap;">Generate</button>
+                    </div>
+                    <div id="youtubeStatus" class="status-message"></div>
+                </div>
+
+                <hr class="divider">
+
+                <!-- Text Input Section -->
+                <div class="text-section">
+                    <h3>✏️ Or Paste Text</h3>
+                    <textarea id="contentInput" placeholder="Paste your study material here... (min 50 characters)"
+                        rows="12"></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button id="uploadBtn" class="btn btn-primary">Upload Content</button>
+                    <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                </div>
+                <div id="uploadStatus" class="status-message"></div>
+            </div>
+
+            <!-- Settings and Language moved to top-right panel -->
+
+
+
+
+    </div>
+
+    <!-- Right Content Area -->
+    <div class="content-area">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="summary">📊 Summary</button>
+            <button class="tab-btn" data-tab="notes">📝 Notes</button>
+            <button class="tab-btn" data-tab="mcqs">❓ MCQs</button>
+            <button class="tab-btn" data-tab="mindmap">🧠 Mind Map</button>
+            <button class="tab-btn" data-tab="cheatsheet">📄 Cheat Sheet</button>
+            <button class="tab-btn" data-tab="studyplan">📅 Study Plan</button>
+            <button class="tab-btn" data-tab="qa">🎯 Q&A</button>
+            <button class="tab-btn" data-tab="stats">📈 Statistics</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content">
+            <!-- Summary Tab -->
+            <div id="summary" class="tab-pane active">
+                <div class="card">
+                    <h2>📊 Content Summary</h2>
+                    <button id="generateSummary" class="btn btn-primary">Generate Summary</button>
+                    <div id="summaryOutput" class="output-area"></div>
+                </div>
+            </div>
+
+            <!-- Notes Tab -->
+            <div id="notes" class="tab-pane">
+                <div class="card">
+                    <h2>📝 Study Notes</h2>
+                    <div class="format-selector">
+                        <label>
+                            <input type="radio" name="notesFormat" value="bullet" checked>
+                            Bullet Points
+                        </label>
+                        <label>
+                            <input type="radio" name="notesFormat" value="detailed">
+                            Detailed
+                        </label>
+                        <label>
+                            <input type="radio" name="notesFormat" value="outline">
+                            Outline
+                        </label>
+                    </div>
+                    <button id="generateNotes" class="btn btn-primary">Generate Notes</button>
+                    <div id="notesOutput" class="output-area"></div>
+                </div>
+            </div>
+
+            <!-- MCQs Tab -->
+            <div id="mcqs" class="tab-pane">
+                <div class="card">
+                    <h2>❓ Multiple Choice Questions</h2>
+                    <button id="generateMCQs" class="btn btn-primary">Generate MCQs</button>
+                    <div id="mcqsOutput" class="output-area mcqs-container"></div>
+                </div>
+            </div>
+
+            <!-- Mind Map Tab -->
+            <div id="mindmap" class="tab-pane">
+                <div class="card">
+                    <h2>🧠 Interactive Mind Map</h2>
+                    <button id="generateMindMap" class="btn btn-primary">Generate Mind Map</button>
+                    <div id="mindMapContainer"></div>
+                    <p class="text-muted" style="margin-top: 10px; font-size: 0.9em;">
+                        * Drag nodes to rearrange • Scroll to zoom • Click nodes to highlight
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cheat Sheet Tab -->
+            <div id="cheatsheet" class="tab-pane">
+                <div class="card">
+                    <h2>📄 Quick Reference Cheat Sheet</h2>
+                    <button id="generateCheatSheet" class="btn btn-primary">Generate Cheat Sheet</button>
+                    <div id="cheatSheetOutput" class="output-area"></div>
+                </div>
+            </div>
+
+            <!-- Study Plan Tab -->
+            <div id="studyplan" class="tab-pane">
+                <div class="card">
+                    <h2>📅 Personalized Study Plan</h2>
+                    <button id="generateStudyPlan" class="btn btn-primary">Generate Study Plan</button>
+                    <div id="studyPlanOutput" class="output-area"></div>
+                </div>
+            </div>
+
+            <!-- Q&A Tab -->
+            <div id="qa" class="tab-pane">
+                <div class="card">
+                    <h2>🎯 Question & Answer</h2>
+                    <input type="text" id="questionInput" placeholder="Ask a question about your content..."
+                        class="full-width">
+                    <button id="answerQuestion" class="btn btn-primary">Get Answer</button>
+                    <div id="qaOutput" class="output-area"></div>
+                </div>
+            </div>
+
+            <!-- Statistics Tab -->
+            <div id="stats" class="tab-pane">
+                <div class="card">
+                    <h2>📈 Content Statistics</h2>
+                    <button id="generateStats" class="btn btn-primary">Calculate Statistics</button>
+                    <div id="statsOutput" class="output-area stats-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="card export-section">
+            <h3>💾 Export & Download</h3>
+            <div class="button-group">
+                <button id="exportPDF" class="btn btn-primary">Export as PDF</button>
+                <button id="exportWord" class="btn btn-success">Export as Word</button>
+
+                <button id="exportTxt" class="btn btn-info">Copy to Clipboard</button>
+
+                <button id="printContent" class="btn btn-secondary">Print</button>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Study Bot v1.0.0 | Your AI-Powered Study Partner | <a href="#" class="footer-link">Documentation</a></p>
+    </footer>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="spinner hidden">
+        <div class="spinner-circle"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+</body>
+
+</html>

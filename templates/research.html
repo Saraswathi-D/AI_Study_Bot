@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research - Study Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+    <style>
+        body.research-page {
+            background-color: #343541;
+            /* ChatGPT Dark BG */
+            color: #ececf1;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .research-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .research-logo {
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        .search-box-container {
+            width: 100%;
+            max-width: 768px;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            background-color: #40414f;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 16px 45px 16px 16px;
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            resize: none;
+            overflow: hidden;
+            font-family: inherit;
+            line-height: 1.5;
+            height: 56px;
+            /* Initial height */
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.4);
+            background-color: #40414f;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: transparent;
+            border: none;
+            color: #d1d5db;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .suggestions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 40px;
+            max-width: 768px;
+            width: 100%;
+        }
+
+        .suggestion-card {
+            background-color: #40414f;
+            /* Slightly lighter than bg */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .suggestion-card:hover {
+            background-color: #4d4d5e;
+        }
+
+        .suggestion-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .suggestion-subtitle {
+            font-size: 0.8rem;
+            color: #c5c5d2;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: #ececf1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        #researchOutput {
+            margin-top: 30px;
+            max-width: 768px;
+            width: 100%;
+            display: none;
+        }
+
+        .result-card {
+            background-color: #444654;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        /* Loading Dots */
+        .loading span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+            margin: 0 2px;
+        }
+
+        .loading span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loading span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="research-page">
+
+    <a href="/" class="back-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Back to Dashboard
+    </a>
+
+    <div class="research-container">
+        <div class="research-logo">
+            What can I help you research?
+            <div style="font-size: 0.5em; color: #999; margin-top: 10px;">Powered by AI</div>
+        </div>
+
+        <div class="search-box-container">
+            <textarea class="search-box" id="researchInput" placeholder="Ask anything to research..."
+                rows="1"></textarea>
+            <button class="search-btn" id="researchBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+
+        <div class="suggestions" id="suggestions" style="display: none;"></div>
+
+        <div id="reserachLoader" class="loading hidden" style="margin-top: 20px; display: none;">
+            <span></span><span></span><span></span>
+        </div>
+
+        <div id="researchOutput"></div>
+    </div>
+
+    <script>
+        const textarea = document.getElementById('researchInput');
+        const output = document.getElementById('researchOutput');
+        const loader = document.getElementById('reserachLoader');
+        const suggestions = document.getElementById('suggestions');
+
+        // Auto-resize textarea
+        textarea.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+            if (this.value === '') this.style.height = '56px';
+        });
+
+        // Submit on Enter (without shift)
+        textarea.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                performResearch();
+            }
+        });
+
+        document.getElementById('researchBtn').addEventListener('click', () => performResearch('query'));
+
+        function usePrompt(text) {
+            textarea.value = text;
+            performResearch('query');
+        }
+
+        async function performResearch(action = 'query', payload = null) {
+            const query = payload || textarea.value.trim();
+            if (!query) return;
+
+            // UI Updates
+            suggestions.style.display = 'none';
+            output.innerHTML = '';
+            output.style.display = 'block';
+            loader.style.display = 'block';
+
+            try {
+                // Determine if we should use web search or internal context
+                // For "Research" page, let's default to a web search or hybrid
+                const response = await fetch('/api/research', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query, action: action })
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const resultCard = document.createElement('div');
+                    resultCard.className = 'result-card';
+
+                    // Simple Markdown parsing (bold and newlines)
+                    let formatted = data.result
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\n/g, '<br>');
+
+                    resultCard.innerHTML = `<h3>Research Result:</h3><p>${formatted}</p>`;
+
+                    if (data.sources && data.sources.length > 0) {
+                        let sourcesHtml = '<div style="margin-top: 15px; font-size: 0.9em; color: #ccc;"><strong>Sources:</strong><ul>';
+                        data.sources.forEach(source => {
+                            sourcesHtml += `<li><a href="${source.url}" target="_blank" style="color: #61dafb;">${source.title || source.url}</a></li>`;
+                        });
+                        sourcesHtml += '</ul></div>';
+                        resultCard.innerHTML += sourcesHtml;
+                    }
+
+                    output.appendChild(resultCard);
+                } else {
+                    output.innerHTML = `<div class="result-card" style="color: #ff6b6b;">Error: ${data.message}</div>`;
+                }
+
+            } catch (error) {
+                output.innerHTML = `<div class="result-card" style="color: #ff6b6b;">Error: ${error.message}</div>`;
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
